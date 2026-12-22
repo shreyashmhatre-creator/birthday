@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaidehi Birthday Surprise </title>
+    <!-- High-End Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+    <section id="hero-page" class="page active">
+        <div id="particle-container"
+            style="position: absolute; width: 100%; height: 100%; top:0; left:0; pointer-events: none;"></div>
+        <h1 class="hero-title">Happy Birthday, Vaidu</h1>
+        <p class="hero-sub">A Cinematic Journey Created Just For You</p>
+        <button class="btn-neon" onclick="transitionTo('message-slider-page')">Open Your Gift</button>
+    </section>
+
+    <!-- MESSAGE SLIDER SECTION -->
+    <section id="message-slider-page" class="page">
+        <div id="slider-particles"
+            style="position: absolute; width: 100%; height: 100%; top:0; left:0; pointer-events: none;"></div>
+        <div class="slider-card">
+            <div id="step-1" class="step-content active">
+                <h2 class="step-text">It's Your Special Day</h2>
+                <button class="btn-neon" onclick="nextStep(2)">Next</button>
+            </div>
+            <div id="step-2" class="step-content">
+                <h2 class="step-text">Have a look at it Madam Jii</h2>
+                <button class="btn-neon" onclick="nextStep(3)">Next</button>
+            </div>
+            <div id="step-3" class="step-content">
+                <h2 class="step-text">Ready for your surprise?</h2>
+                <button class="btn-neon" onclick="finishSlider()">Let's Go</button>
+            </div>
+            <div class="slider-dots">
+                <div id="dot-1" class="dot active"></div>
+                <div id="dot-2" class="dot"></div>
+                <div id="dot-3" class="dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CELEBRATION SECTION -->
+    <section id="celebration-page" class="page">
+        <div class="fairy-lights-container" id="fairy-lights-container">
+            <svg class="wire-svg" preserveAspectRatio="none" viewBox="0 0 1000 150">
+                <path id="wire-path" d="M0,20 Q100,60 200,20 T400,20 T600,20 T800,20 T1000,20" />
+            </svg>
+        </div>
+        <div class="glass-container" style="background: transparent; border: none; box-shadow: none;">
+            <h2 id="celeb-hint" style="font-size: 1.5rem; margin-bottom: 30px; letter-spacing: 2px;">The Stage is Set...
+            </h2>
+            <button id="celeb-master-btn" class="btn-neon" onclick="celebFlow()">💡 Turn On Lights</button>
+        </div>
+    </section>
+
+    <!-- CURTAIN SECTION -->
+    <section id="curtain-page" class="page" style="padding: 0;">
+        <div class="stage" id="stage">
+            <div class="curtain-panel curtain-left"></div>
+            <div class="curtain-panel curtain-right"></div>
+            <div class="secret-content">
+                <div class="message-card" id="message-card">
+                    <h2
+                        style="font-family: 'Dancing Script'; font-size: clamp(2rem, 5vw, 3.5rem); color: var(--accent); margin-bottom: 20px;">
+                       Happy Birthday Dear Vaidehi ❤️🥂 ,</h2>
+                    <p style="font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.8; color: rgba(255,255,255,0.8);">
+                        Today isn't just a date on the calendar; it's a celebration of the light you bring into my life.
+                        Every moment with you is like a frame from a beautiful movie, and I'm so lucky to be your
+                        co-star.
+                        May this year be filled with as much magic as you give to everyone around you.
+                                             ❤️🌹✨🥂
+                    </p>
+                    <button id="vc-open-btn" class="btn-neon" style="margin-top: 40px; animation: none;"
+                        onclick="startCakeCelebration()">Let's Celebrate Your Special Day ❤️</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAKE CELEBRATION SECTION (added: sits between the birthday message and the gallery) -->
+    <section id="cake-page" class="page">
+        <!-- shared gradients for the strawberries and cream swirls -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <defs>
+                <radialGradient id="vcStraw" cx=".35" cy=".3" r=".9">
+                    <stop offset="0" stop-color="#ff6b7d" />
+                    <stop offset=".55" stop-color="#e0203f" />
+                    <stop offset="1" stop-color="#8f0f26" />
+                </radialGradient>
+                <linearGradient id="vcCream" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fffafa" />
+                    <stop offset="1" stop-color="#f6c9d6" />
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <div class="vc-ambient" id="vc-ambient"></div>
+        <div class="vc-heart-layer" id="vc-heart-layer"></div>
+
+        <div class="vc-scroll" id="vc-scroll">
+            <div class="vc-inner">
+
+                <div class="vc-cake-box" id="vc-cake-box" role="button" tabindex="0"
+                    aria-label="Birthday cake. Tap to blow out the candles">
+                    <div class="vc-scaler">
+                        <div class="vc-persp">
+                            <div class="vc-tilt">
+                                <div class="vc-cake" id="vc-cake">
+                                    <div class="vc-shadow"></div>
+                                    <div class="vc-plate"></div>
+
+                                    <div class="vc-band vc-sponge vc-b-s1" style="top:194px;height:98px;z-index:1"></div>
+                                    <div class="vc-band vc-cream vc-b-c1" style="top:182px;height:52px;z-index:2"></div>
+                                    <div class="vc-band vc-sponge vc-b-s2" style="top:130px;height:92px;z-index:3"></div>
+                                    <div class="vc-band vc-cream vc-b-c2" style="top:118px;height:52px;z-index:4"></div>
+                                    <div class="vc-band vc-sponge vc-b-s3" style="top:88px;height:70px;z-index:5"></div>
+                                    <div class="vc-band vc-cap" style="top:88px;height:40px;z-index:6"></div>
+                                    <div class="vc-top">
+                                        <div class="vc-top-ice"></div>
+                                    </div>
+                                    <div class="vc-warm"></div>
+                                    <!-- drips, decorations, candles and sparkles are generated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="vc-hint" id="vc-hint">Tap the cake to blow out the candles 🕯️</p>
+
+                <div class="vc-collapse" id="vc-msg-wrap">
+                    <div class="vc-collapse-in">
+                        <div class="vc-msg-card">
+                            <p class="vc-line vc-msg-text" style="--vc-n:0">Every birthday deserves a beautiful cake, but you deserve all the sweetness and happiness in the world. ❤️</p>
+                            <p class="vc-line vc-msg-text" style="--vc-n:1">May your life always be filled with beautiful moments, endless smiles, and love.</p>
+                            <p class="vc-line vc-msg-sign" style="--vc-n:2">Happy Birthday, My Special Person! 🎂❤️✨</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vc-collapse" id="vc-wish-wrap">
+                    <div class="vc-collapse-in">
+                        <p class="vc-wish">Your wishes are now in the stars... May every beautiful dream of yours come true. ❤️🌹</p>
+                    </div>
+                </div>
+
+                <div class="vc-next-wrap" id="vc-next-wrap">
+                    <button id="vc-next-btn" class="btn-neon" onclick="vcGoGallery()">YOUR SPECIAL MEMORIES ❤️</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="vc-flower-layer" id="vc-flower-layer"></div>
+    </section>
+
+    <!-- UPDATED GALLERY SECTION -->
+    <section id="gallery-page" class="page">
+        <!-- Persistent Background Elements -->
+        <div id="gallery-bg-elements"
+            style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1;">
+        </div>
+
+        <h2 class="gallery-title">Moments in Time</h2>
+        <div class="gallery-grid">
+            <!-- Memory 1 -->
+            <div class="memory-card">
+                <img src="https://raw.githubusercontent.com/mhatreshreyash/vaidu_photos/main/WhatsApp Image 2026-12-09 at 19.50.15.jpeg" alt="Memory"
+                    class="memory-image">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message"> Childhood Memories, Cherished Forever in Heart ❤️✨ </p>
+                </div>
+            </div>
+            <!-- Memory 2 -->
+            <div class="memory-card">
+                <img src="https://raw.githubusercontent.com/mhatreshreyash/vaidu_photos/main/Ganapati_pule_pic.jpeg" alt="Memory"
+                    class="memory-image">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message">My favorite smile in the world 💖❤️✨</p>
+                </div>
+            </div>
+            <!-- Memory 3 -->
+            <div class="memory-card">
+                <img src="https://raw.githubusercontent.com/shreyashmhatre-creator/image/main/lovely%20smile.jpeg" alt="Memory"
+                    class="memory-image">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message">Your smile is the prettiest thing in your life, keep it always❤️ ✨</p>
+                </div>
+            </div>
+            <!-- Memory 4 -->
+            <div class="memory-card">
+                <img src="https://raw.githubusercontent.com/shreyashmhatre-creator/image/main/solo_midiam.jpeg"alt="Memory"
+                    class="memory-image">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message">Cherish this moment, with joy and love, always❤️ ✨</p>
+                </div>
+            </div>
+            <!-- Memory 5 -->
+            <div class="memory-card">
+                <img src="https://raw.githubusercontent.com/shreyashmhatre-creator/image/main/Family_.jpeg"  alt="Memory"
+                    class="memory-image">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message">Family: where Life's Moments Turn Golden 🥂</p>
+                </div>
+            </div>
+            
+            <!-- Memory 6 -->
+            <div class="memory-card">
+                <img src="https://raw.githubusercontent.com/shreyashmhatre-creator/Vaidu/main/Ganapati_pule_pic.jpeg"   alt="Memory"
+                    class="memory-image">
+                <div class="memory-hover-overlay">
+                    <p class="hover-message">Always & Forever 🌹</p>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; padding: 100px 0;">
+            <button class="btn-neon" onclick="location.reload()">Replay The Magic</button>
+        </div>
+    </section>
+            <!--Music change section -->
+    <audio id="birthday-audio" loop>
+        <source src="https://raw.githubusercontent.com/shreyashmhatre-creator/music/main/final_music.mpeg" type="audio/mpeg">
+    </audio>
+
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>
+
+
